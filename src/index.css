@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+html.font-large {
+  font-size: 19px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f7fbfa;
+  color: #173f3c;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-teal-100/80 bg-white p-5 shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-brand-700 px-5 py-3 text-base font-semibold text-white shadow-md transition hover:bg-brand-800 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-brand-200 bg-white px-5 py-3 text-base font-semibold text-brand-800 transition hover:bg-brand-50 active:scale-[0.98];
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-teal-200 bg-white px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:border-brand-500;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+}
+
+.mic-ring::before,
+.mic-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.mic-ring::after {
+  animation-delay: 1s;
+}
+
+.message-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #99d6cb transparent;
+}
+
+.message-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-scroll::-webkit-scrollbar-thumb {
+  background: #99d6cb;
+  border-radius: 9999px;
+}
+
+/* Respect the device setting: no pulsing, sliding or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
