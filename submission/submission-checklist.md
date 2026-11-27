@@ -27,7 +27,8 @@ Submit only once. The three required items are below. The live link is optional.
 ## 2. YouTube demo - required
 
 - Upload a recording that is **3 minutes or less**.
-- Follow `submission/demo-script.md`.
+- Follow `submission/demo-script.md` if the rule is 3 minutes or less.
+- If the rule says greater than 3 minutes, follow `submission/demo-script-long.md` (about 3:30).
 - Set visibility to **public** or **unlisted**.
 - Paste the YouTube URL into the form.
 
