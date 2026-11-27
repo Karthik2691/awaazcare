@@ -35,8 +35,9 @@ Submit only once. The three required items are below. The live link is optional.
 
 - Choose this file in the form:
   `submission/AwaazCare-Pitch-Deck.pdf`
-- It is 7 slides, about 10 KB, and contains selectable text, not pictures.
-- It covers: problem, users, solution, dependencies, launch plan, and why it can work.
+- It is 10 slides, about 1.5 MB, and contains selectable text plus 6 real prototype screenshots.
+- It covers: problem, users, solution, prototype evidence, dependencies, launch plan, and why it can work.
+- Source screenshots are in `submission/screenshots/`.
 - Text-only source is in `submission/pitch-deck-content.md`.
 
 ## 4. Live link - optional

@@ -36,7 +36,39 @@ One hands-free voice loop, in the user's language.
 - Answers are short and spoken; every screen also has a typed fallback and large accessible controls.
 - All hospital facts are clearly labelled demo/unverified; emergencies always say call 112.
 
-## 5. Dependencies
+## 5. Prototype: voice answers
+
+A generic nearby-hospital request returns useful demo details.
+
+- Three demo hospitals are spoken and shown: name, city, address, phone and example timings.
+- No ambiguity message and no fabricated verified facts; the demo warning stays visible.
+- Screenshot: `submission/screenshots/01-voice-near-hospital.png`
+
+## 6. Prototype: home and hospitals
+
+Clear entry points and a searchable demo hospital list.
+
+- Dashboard offers Telugu-first language choice, large buttons and journey progress.
+- Hospital finder shows demo cards with distance, departments, services, contact and map link.
+- Screenshots: `submission/screenshots/02-dashboard.png`, `submission/screenshots/03-hospitals.png`
+
+## 7. Prototype: guide and appointments
+
+Administrative guidance, never a confirmed booking.
+
+- Registration guide gives eight plain steps plus a document checklist with read-aloud buttons.
+- Appointments save a plan and official link; the app never claims a confirmed booking or queue status.
+- Screenshots: `submission/screenshots/04-guide.png`, `submission/screenshots/05-appointments.png`
+
+## 8. Prototype: multilingual voice
+
+Switch language by voice, then keep the same hands-free loop.
+
+- Saying "awaazcare switch to telugu" changes the UI and the spoken reply.
+- The typed fallback still works when the microphone is blocked or speech is unsupported.
+- Screenshot: `submission/screenshots/06-voice-telugu.png`
+
+## 9. Dependencies
 
 What it needs to run.
 
@@ -47,22 +79,16 @@ What it needs to run.
 - Optional AI fallback: /api/chat with a server-side key; app starts fully without any secret keys.
 - Hospital records are local demo data in src/data/hospitals.ts, not verified hospital facts.
 
-## 6. Launch plan
+## 10. Launch plan and why it can work
 
-From prototype to a pilot people can trust.
+Small, honest, and directly useful.
 
-- Now: public GitHub repo, Dockerfile with one-command start, 3-minute demo, and this deck.
+- Now: public GitHub repo, Dockerfile with one-command start, 3-minute demo, and this deck with prototype images.
 - Pilot: test with two Hyderabad government hospitals; collect receptionist and patient feedback.
 - Trust: replace demo entries with approved names, addresses, phone numbers, and OPD timings.
 - Integrate: official appointment links and, only where available, real queue or availability feeds.
 - Scale: add more Telangana districts and languages; keep 112, no-diagnosis, and no invented-facts rules.
-
-## 7. Why this can work
-
-Small, honest, and directly useful.
-
 - Voice removes the typing barrier; the wake loop removes repeated button presses.
-- The assistant gives administrative guidance, not medical diagnosis, so the safety boundary is clear.
 - Docker gives judges a reproducible one-command start with no secrets.
 - The demo is deliberately labelled demo data; real launches depend on verified hospital partnerships.
 - Success measure: a visitor reaches the right counter with the right documents, faster and with less stress.
