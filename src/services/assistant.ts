@@ -383,11 +383,12 @@ export function respondToUser(
   const command = words.navCommands.find((item) => includesAny(text, item.words));
   if (command) {
     const label = (UI[language] as unknown as Record<string, string>)[command.labelKey] ?? command.labelKey;
+    const disclaimer = command.view === 'appointments' ? ` ${UI[language].appointmentPromise}` : '';
     return {
-      text: `${phrases.opening} ${label}.`,
+      text: `${phrases.opening} ${label}.${disclaimer}`,
       nextState: idle(),
       navigate: command.view,
-      kind: 'info',
+      kind: command.view === 'appointments' ? 'appointment' : 'info',
     };
   }
 

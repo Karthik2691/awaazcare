@@ -29,8 +29,8 @@ export function AppointmentSection() {
     setChecked(true);
     const summary = hospital
       ? hospital.bookingUrl
-        ? `${t.appointmentTitle}. ${t.bookingInfo}`
-        : `${t.appointmentTitle}. ${t.noBooking}`
+        ? `${t.appointmentTitle}. ${t.bookingInfo} ${t.appointmentPromise}`
+        : `${t.appointmentTitle}. ${t.noBooking} ${t.appointmentPromise}`
       : `${t.appointmentTitle}. ${t.selectHospitalFirst}`;
     speak(summary);
   };
@@ -67,7 +67,7 @@ export function AppointmentSection() {
       stored = [];
     }
     window.localStorage.setItem('awaazcare.reminders', JSON.stringify([reminder, ...stored]));
-    speak(`${t.savedReminder} ${t.appointmentNote}`);
+    speak(`${t.savedReminder} ${t.appointmentPromise}`);
   };
 
   const removePlan = (id: string) => setPlans((previous) => previous.filter((plan) => plan.id !== id));
@@ -83,7 +83,7 @@ export function AppointmentSection() {
 
       <div className="flex items-start gap-3 rounded-2xl bg-amber-50 p-4">
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
-        <p className="text-sm font-semibold text-amber-900">{t.appointmentNote}</p>
+        <p className="text-sm font-semibold text-amber-900">{t.appointmentPromise}</p>
       </div>
 
       <section className="card space-y-4">
@@ -157,6 +157,7 @@ export function AppointmentSection() {
                   {t.bookingLink}
                 </a>
                 {demoLink && <p className="mt-3 text-sm font-semibold text-amber-800">{t.demoData}</p>}
+                <p className="mt-3 text-sm font-semibold text-amber-800">{t.appointmentPromise}</p>
                 <DataNotice hospital={hospital} className="mt-3" />
               </>
             ) : (
